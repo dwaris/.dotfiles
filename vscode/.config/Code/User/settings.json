@@ -10,18 +10,26 @@
 	"editor.formatOnPaste": true,
 	"editor.formatOnSave": true,
 	"editor.minimap.autohide": "mouseover",
-	"editor.rulers": [80, 120],
+	"editor.rulers": [
+		80,
+		120
+	],
 	"workbench.editor.limit.enabled": true,
 	"workbench.editor.limit.value": 5,
 	"git.autofetch": true,
 	"git.detectSubmodules": false,
 	"nix.enableLanguageServer": true,
-	"nix.serverPath": ["nixd", "--semantic-tokens"],
+	"nix.serverPath": [
+		"nixd",
+		"--semantic-tokens"
+	],
 	"editor.semanticHighlighting.enabled": true,
 	"nix.serverSettings": {
 		"nixd": {
 			"formatting": {
-				"command": ["alejandra"]
+				"command": [
+					"alejandra"
+				]
 			}
 		}
 	},
@@ -45,7 +53,9 @@
 	"workbench.preferredLightColorTheme": "Catppuccin Latte",
 	"workbench.iconTheme": "catppuccin-mocha",
 	"Lua.diagnostics.enableScheme": [],
-	"Lua.diagnostics.globals": ["vim"],
+	"Lua.diagnostics.globals": [
+		"vim"
+	],
 	"git.autoStash": true,
 	"diffEditor.codeLens": true,
 	"antigravity.enableTelemetry": false,
@@ -92,7 +102,6 @@
 	"[dockercompose]": {
 		"editor.defaultFormatter": "ms-azuretools.vscode-containers"
 	},
-	"chat.viewSessions.orientation": "stacked",
 	"workbench.editorAssociations": {
 		"*.copilotmd": "vscode.markdown.preview.editor",
 		"{hexdiff}:/**/*.*": "hexEditor.hexedit",
