@@ -4,7 +4,6 @@
   environment.systemPackages = with pkgs; [
     neovim
 
-    # Tooling-tier exception: Neovim compiles Tree-sitter parsers with GCC.
     gcc
     tree-sitter
 
@@ -12,11 +11,22 @@
     trash-cli
     sqlite
 
-    # Search & picker dependencies
     fd
     ripgrep
 
-    # Nix Formatter & Language Server
+    lua-language-server
+    stylua
+    shfmt
+    shellcheck
+    marksman
+    taplo
+    bash-language-server
+    biome
+    uv
+    codex
+
+    antigravity-cli
+
     alejandra
     nixd
   ];

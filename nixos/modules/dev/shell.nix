@@ -1,19 +1,11 @@
-{
-  pkgs,
-  lib,
-  ...
-}: {
-  environment.systemPackages = with pkgs;
-    [
-      bubblewrap
-      mise
-      stow
-      fzf
-      starship
-      tmux
-      zoxide
-    ]
-    ++ (lib.optional (pkgs ? herdr) pkgs.herdr);
+{pkgs, ...}: {
+  environment.systemPackages = with pkgs; [
+    stow
+    fzf
+    starship
+    tmux
+    zoxide
+  ];
 
   programs = {
     direnv = {
