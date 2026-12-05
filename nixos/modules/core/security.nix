@@ -134,6 +134,5 @@
       AllowTcpForwarding = "no";
       AllowAgentForwarding = "no";
     };
-    extraConfig = "TrustedUserCAKeys ${../../certs/ca_key.pub}";
   };
 }
