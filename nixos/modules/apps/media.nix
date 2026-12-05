@@ -5,5 +5,6 @@
     foliate
 
     plexamp
+    sone
   ];
 }
