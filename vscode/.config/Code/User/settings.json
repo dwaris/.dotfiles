@@ -112,4 +112,5 @@
 		"editor.defaultFormatter": "DavidAnson.vscode-markdownlint"
 	},
 	"dev.containers.dockerPath": "podman",
+	"chat.viewSessions.orientation": "stacked",
 }
