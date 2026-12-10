@@ -5,6 +5,6 @@
     foliate
 
     plexamp
-    sone
+    tidal-hifi
   ];
 }
