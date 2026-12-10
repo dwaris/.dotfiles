@@ -88,9 +88,17 @@ return {
                 local exe_dlls = vim.tbl_filter(function(path)
                     local name = vim.fn.fnamemodify(path, ':t:r')
                     local dir = vim.fn.fnamemodify(path, ':h')
-                    return vim.fn.filereadable(dir .. '/' .. name .. '.runtimeconfig.json')
-                        == 1
+                    return vim.fn.filereadable(
+                        dir .. '/' .. name .. '.runtimeconfig.json'
+                    ) == 1
                 end, dlls)
+                if #exe_dlls == 0 then
+                    vim.notify(
+                        'No built Debug DLL found — run `dotnet build` first',
+                        vim.log.levels.WARN
+                    )
+                    return dap.ABORT
+                end
                 if #exe_dlls == 1 then
                     return { exe_dlls[1] }
                 end
@@ -98,7 +106,10 @@ return {
                     vim.ui.select(exe_dlls, {
                         prompt = 'Select DLL to debug:',
                     }, function(choice)
-                        coroutine.resume(coro, choice and { choice } or dap.ABORT)
+                        coroutine.resume(
+                            coro,
+                            choice and { choice } or dap.ABORT
+                        )
                     end)
                 end)
             end

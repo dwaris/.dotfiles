@@ -32,6 +32,7 @@ return {
                 },
             },
             explorer = { enabled = false },
+            gitbrowse = { enabled = true },
             image = { enabled = true },
             indent = { enabled = true },
             lazygit = { enabled = true },
@@ -220,8 +221,46 @@ return {
                 end,
                 desc = 'Lazygit Log',
             },
+            {
+                '<leader>gt',
+                function()
+                    Snacks.picker.git_status()
+                end,
+                desc = 'Git Status',
+            },
+            {
+                '<leader>gD',
+                function()
+                    Snacks.picker.git_diff()
+                end,
+                desc = 'Git Diff (Hunks)',
+            },
+            {
+                '<leader>gB',
+                function()
+                    Snacks.gitbrowse()
+                end,
+                mode = { 'n', 'x' },
+                desc = 'Git Browse',
+            },
 
             -- Utilities
+            {
+                ']]',
+                function()
+                    Snacks.words.jump(vim.v.count1)
+                end,
+                mode = { 'n', 't' },
+                desc = 'Next Reference',
+            },
+            {
+                '[[',
+                function()
+                    Snacks.words.jump(-vim.v.count1)
+                end,
+                mode = { 'n', 't' },
+                desc = 'Prev Reference',
+            },
             {
                 '<leader>bd',
                 function()

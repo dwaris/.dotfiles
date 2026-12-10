@@ -10,6 +10,7 @@ return {
     },
     {
         'neovim/nvim-lspconfig',
+        dependencies = { 'saghen/blink.cmp' },
         config = function()
             local lsp_attach_group =
                 vim.api.nvim_create_augroup('lsp-attach', { clear = true })
@@ -99,7 +100,7 @@ return {
                 gopls = {},
                 rust_analyzer = {},
                 clangd = {},
-                ts_ls = {},
+                tsc = {},
                 bashls = {},
                 biome = {},
                 vue_ls = {},
@@ -110,13 +111,7 @@ return {
                     cmd_env = { DOTNET_SYSTEM_GLOBALIZATION_INVARIANT = '1' },
                 },
                 hls = {},
-                roslyn_ls = {
-                    cmd = {
-                        'Microsoft.CodeAnalysis.LanguageServer',
-                        '--stdio',
-                        '--autoLoadProjects',
-                    },
-                },
+                roslyn_ls = {},
             }
 
             for name, config in pairs(servers) do
@@ -134,6 +129,7 @@ return {
 
     { -- Autoformat
         'stevearc/conform.nvim',
+        event = { 'BufWritePre' },
         cmd = { 'ConformInfo' },
         keys = {
             {
@@ -163,8 +159,12 @@ return {
                 latex = { 'tex-fmt' },
                 haskell = { 'fourmolu' },
                 javascript = { 'biome' },
+                javascriptreact = { 'biome' },
                 typescript = { 'biome' },
+                typescriptreact = { 'biome' },
                 json = { 'biome' },
+                jsonc = { 'biome' },
+                css = { 'biome' },
                 vue = { 'biome' },
                 toml = { 'taplo' },
             },

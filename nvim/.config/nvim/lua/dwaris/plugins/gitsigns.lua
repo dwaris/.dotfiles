@@ -25,6 +25,15 @@ return {
             map('n', '<leader>gP', gitsigns.preview_hunk, 'Git preview hunk')
             map('n', '<leader>gb', gitsigns.blame_line, 'Git blame line')
             map('n', '<leader>gd', gitsigns.diffthis, 'Git diff this')
+            map('n', '<leader>gq', function()
+                gitsigns.setqflist 'all'
+            end, 'Git all hunks to quickfix')
+            map(
+                'n',
+                '<leader>tb',
+                gitsigns.toggle_current_line_blame,
+                'Toggle git inline blame'
+            )
         end,
     },
 }

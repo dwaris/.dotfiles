@@ -12,6 +12,7 @@
         mkShell {
           packages = [
             dotnet-sdk_10 # .NET 10 LTS SDK
+            roslyn-ls # Language server
             csharpier # Code formatter
             netcoredbg # DAP Debugger
           ];

@@ -28,3 +28,29 @@ vim.keymap.set(
     vim.diagnostic.setloclist,
     { desc = 'Open diagnostic [Q]uickfix list' }
 )
+
+-- Copy file paths for agents
+local function yank_path(mod, with_lines)
+    local path = vim.fn.expand(mod)
+    if path == '' then
+        return
+    end
+    if with_lines then
+        local l1, l2 = vim.fn.line 'v', vim.fn.line '.'
+        local s, e = math.min(l1, l2), math.max(l1, l2)
+        path = s == e and (path .. ':' .. s) or (path .. ':' .. s .. '-' .. e)
+        vim.api.nvim_input '<Esc>'
+    end
+    vim.fn.setreg('+', path)
+    vim.notify(path)
+end
+
+vim.keymap.set('n', '<leader>yf', function()
+    yank_path '%:.'
+end, { desc = '[Y]ank relative [F]ile path' })
+vim.keymap.set('x', '<leader>yf', function()
+    yank_path('%:.', true)
+end, { desc = '[Y]ank relative [F]ile + lines' })
+vim.keymap.set('n', '<leader>yp', function()
+    yank_path '%:p'
+end, { desc = '[Y]ank absolute [P]ath' })
