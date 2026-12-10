@@ -23,7 +23,6 @@
     bash-language-server
     biome
     uv
-    codex
 
     antigravity-cli
 
