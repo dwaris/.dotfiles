@@ -4,7 +4,6 @@
   ];
   environment.systemPackages = with pkgs; [
     unrar
-    proton-vpn
 
     libva-utils
     kdePackages.filelight
