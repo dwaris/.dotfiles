@@ -24,6 +24,9 @@ export FZF_DEFAULT_OPTS='
   --border=rounded
 '
 
+bindkey -e
+export KEYTIMEOUT=1
+
 ##########################
 # PLUGINS
 ##########################
@@ -71,6 +74,7 @@ else
   export EDITOR=vi
   alias vim='vi'
 fi
+export VISUAL="$EDITOR"
 
 #####################
 # OPTIONS & HISTORY #
@@ -78,9 +82,6 @@ fi
 HISTFILE="$HOME/.zsh_history"
 HISTSIZE=100000
 SAVEHIST=100000
-
-bindkey -e
-export KEYTIMEOUT=1
 
 setopt globdots
 setopt NUMERIC_GLOB_SORT

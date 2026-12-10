@@ -73,7 +73,6 @@
 		"https://raw.githubusercontent.com/catppuccin/vscode/": true,
 		"https://biomejs.dev": true
 	},
-	"biome.lsp.bin": "~/.local/share/mise/shims/biome",
 	"[javascript]": {
 		"editor.defaultFormatter": "biomejs.biome"
 	},
@@ -112,5 +111,5 @@
 		"editor.defaultFormatter": "DavidAnson.vscode-markdownlint"
 	},
 	"dev.containers.dockerPath": "podman",
-	"chat.viewSessions.orientation": "stacked",
+	"chat.viewSessions.orientation": "stacked"
 }
