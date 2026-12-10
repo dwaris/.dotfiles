@@ -1,0 +1,14 @@
+gui:
+  border: rounded
+  theme:
+    activeBorderColor:
+      - yellow
+      - bold
+    inactiveBorderColor:
+      - default
+    optionsTextColor:
+      - blue
+    selectedLineBgColor:
+      - black
+    defaultFgColor:
+      - default
