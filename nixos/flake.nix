@@ -43,5 +43,7 @@
       kashyyyk = mkHost channels.stable "kashyyyk";
       batuu = mkHost channels.stable "batuu";
     };
+
+    devShells = import ./shells {inherit (inputs) nixpkgs;};
   };
 }
