@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 DIR=$HOME/github/Android/kernel
 KERNEL_DIR=$DIR/kernel_samsung_exynos9810-V2
 AIK_DIR=$DIR/AIK-Linux
