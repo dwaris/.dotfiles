@@ -4,6 +4,10 @@
   ...
 }: {
   hardware.graphics.enable = true;
+  hardware.bluetooth = {
+    enable = lib.mkDefault true;
+    powerOnBoot = lib.mkDefault false;
+  };
 
   fonts.packages = with pkgs; [
     ibm-plex

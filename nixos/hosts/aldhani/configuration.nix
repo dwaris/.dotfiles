@@ -8,7 +8,7 @@
     ../../modules/hardware/zfs-home.nix
     ../../modules/hardware/printing.nix
     ../../modules/hardware/vpn/wireguard.nix
-    ../../modules/hardware/vpn/tailscale-client.nix
+    ../../modules/hardware/vpn/tailscale.nix
 
     ../../modules/desktop/kde.nix
     ../../modules/desktop/oo7.nix
@@ -44,13 +44,7 @@
     };
   };
 
-  hardware = {
-    amdgpu.opencl.enable = true;
-    bluetooth = {
-      enable = true;
-      powerOnBoot = false;
-    };
-  };
+  hardware.amdgpu.opencl.enable = true;
 
   services.scx-loader = {
     enable = true;

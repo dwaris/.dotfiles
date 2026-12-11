@@ -13,7 +13,7 @@ in {
     ../../modules/hardware/zfs.nix
     ../../modules/hardware/zfs-home.nix
     ../../modules/hardware/printing.nix
-    ../../modules/hardware/vpn/tailscale-server.nix
+    ../../modules/hardware/vpn/tailscale.nix
 
     ../../modules/desktop/kde.nix
     ../../modules/desktop/oo7.nix
@@ -33,12 +33,10 @@ in {
 
   hardware = {
     amdgpu.opencl.enable = true;
-    bluetooth = {
-      enable = true;
-      powerOnBoot = false;
-    };
     keyboard.qmk.enable = true;
   };
+
+  services.tailscale.useRoutingFeatures = "server";
 
   services.scx-loader = {
     enable = true;

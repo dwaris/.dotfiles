@@ -1,11 +1,10 @@
 {pkgs, ...}: {
   # Define a user account. Don't forget to set a password with ‘passwd’.
 
-  nix.settings.trusted-users = ["@wheel"];
-
   nix.channel.enable = false;
 
   nix.settings = {
+    trusted-users = ["root"];
     # enable flakes globally
     experimental-features = [
       "nix-command"
@@ -88,6 +87,8 @@
     nixos.enable = false;
     man.enable = true;
   };
+
+  zramSwap.enable = true;
 
   services.kmscon.enable = true;
 

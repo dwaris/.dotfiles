@@ -7,6 +7,8 @@ in {
 
   programs.nh.flake = "/home/${username}/Projects/dotfiles/nixos";
 
+  nix.settings.trusted-users = [username];
+
   users.groups.${username} = {
     gid = 1000;
   };
