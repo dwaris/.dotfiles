@@ -90,6 +90,8 @@
 
   zramSwap.enable = true;
 
+  services.journald.settings.Journal.SystemMaxUse = "200M";
+
   services.kmscon.enable = true;
 
   system.tools.nixos-generate-config.enable = false;
