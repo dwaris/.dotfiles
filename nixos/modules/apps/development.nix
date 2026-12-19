@@ -8,8 +8,7 @@
   environment.systemPackages = with pkgs; [
     ghostty
 
-    vscode
-    jetbrains-toolbox
+    zed-editor
 
     podman-tui
     podman-compose
