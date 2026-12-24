@@ -1,4 +1,8 @@
-{pkgs, ...}: {
+{
+  lib,
+  pkgs,
+  ...
+}: {
   # Define a user account. Don't forget to set a password with ‘passwd’.
 
   nix.channel.enable = false;
@@ -23,8 +27,19 @@
     };
   };
 
-  # Allow unfree packages
-  nixpkgs.config.allowUnfree = true;
+  # Allow only explicitly approved unfree packages
+  nixpkgs.config.allowUnfreePredicate = pkg:
+    builtins.elem (lib.getName pkg) [
+      "antigravity-cli"
+      "castlabs-electron" # tidal-hifi
+      "discord"
+      "discord-unwrapped"
+      "plexamp"
+      "steam"
+      "steam-original"
+      "steam-run"
+      "steam-unwrapped"
+    ];
 
   # Set your time zone.
   time.timeZone = "Europe/Berlin";
