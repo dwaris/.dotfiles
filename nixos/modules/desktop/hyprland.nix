@@ -36,7 +36,7 @@
   environment.systemPackages = with pkgs; [
     hyprpaper
     hyprpolkitagent
-    hyprshot
+    hyprscreenshot
     hyprshutdown
 
     waybar
