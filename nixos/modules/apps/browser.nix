@@ -39,6 +39,11 @@
           installation_mode = "normal_installed";
           install_url = "https://addons.mozilla.org/firefox/downloads/latest/floccus/latest.xpi";
         };
+        "vpn@proton.ch" = {
+          installation_mode = "normal_installed";
+          install_url = "https://addons.mozilla.org/firefox/downloads/latest/proton-vpn-firefox-extension/latest.xpi";
+          private_browsing = true;
+        };
       };
     };
   };
@@ -48,6 +53,7 @@
     extensions = [
       "nngceckbapebfimnlniiiahkandclblb" # Bitwarden
       "fnaicdffflnofjppbagibeoednhnbjhg" # floccus
+      "jplgfhpmjnbigmhklmmbgecoobifkmpa" # Proton VPN
     ];
     extraOptsRecommended = {
       PasswordManagerEnabled = false;
