@@ -21,7 +21,7 @@
         "bluetooth",
         "pulseaudio#sink",
         "pulseaudio#source",
-        "backlight",
+        "custom/backlight",
         "power-profiles-daemon",
         "battery",
         "custom/power"
@@ -57,12 +57,17 @@
         "format-alt": "{:L%A %d %B %Y}",
         "tooltip": false
     },
-    "backlight": {
+    "custom/backlight": {
+        "exec-if": "ls -A /sys/class/backlight | grep -q .",
+        "exec": "brightnessctl -c backlight -m | awk -F, '{gsub(/%/,\"\",$4); printf \"{\\\"percentage\\\":%s}\\n\", $4}'",
+        "return-type": "json",
+        "interval": 5,
+        "signal": 2,
         "format": "{icon}",
         "tooltip": false,
-        "on-scroll-up": "brightnessctl -c backlight s '+10%'",
-        "on-scroll-down": "brightnessctl -c backlight s '10%-'",
-        "on-click": "[ $(brightnessctl -c backlight g) -ge $(brightnessctl -c backlight m) ] && brightnessctl -c backlight s 10% || brightnessctl -c backlight s +10%",
+        "on-scroll-up": "brightnessctl -c backlight s '+10%' && pkill -RTMIN+2 waybar",
+        "on-scroll-down": "brightnessctl -c backlight s '10%-' && pkill -RTMIN+2 waybar",
+        "on-click": "([ $(brightnessctl -c backlight g) -ge $(brightnessctl -c backlight m) ] && brightnessctl -c backlight s 10% || brightnessctl -c backlight s +10%) && pkill -RTMIN+2 waybar",
         "format-icons": [
             "",
             "",
@@ -165,7 +170,7 @@
         },
         "scroll-step": 5,
         "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
-        "on-click-middle": "ghostty -e wiremix",
+        "on-click-middle": "uwsm-app -- ghostty -e wiremix",
         "ignored-sinks": [
             "Easy Effects Sink"
         ]
@@ -196,25 +201,6 @@
         "on-click-middle": "uwsm-app -- hyprshutdown -t 'Logging out...'",
         "on-click-right": "uwsm-app -- hyprshutdown -t 'Rebooting...' -p 'systemctl reboot'",
         "format": "⏻"
-    },
-    "group/tray-expander": {
-        "orientation": "inherit",
-        "drawer": {
-            "transition-duration": 300,
-            "children-class": "tray-group-item"
-        },
-        "modules": [
-            "custom/expand-icon",
-            "tray"
-        ]
-    },
-    "custom/expand-icon": {
-        "format": " ",
-        "tooltip": false,
-        "on-scroll-up": "",
-        "on-scroll-down": "",
-        "on-scroll-left": "",
-        "on-scroll-right": ""
     },
     "tray": {
         "spacing": 12

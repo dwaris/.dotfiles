@@ -53,7 +53,7 @@ menu separator {
 
 #network,
 #pulseaudio.sink,
-#backlight,
+#custom-backlight,
 #power-profiles-daemon,
 #custom-power {
   margin-left: 8px;
@@ -94,7 +94,6 @@ box:hover>label.module {
 }
 
 #workspaces:hover,
-#custom-expand-icon:hover,
 #tray:hover {
   background-color: transparent;
 }

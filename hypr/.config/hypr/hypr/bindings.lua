@@ -2,12 +2,20 @@
 ---- MY PROGRAMS ----
 ---------------------
 
-local scriptDir = os.getenv("HOME") .. "/.config/hypr/scripts/"
-local terminal = scriptDir .. "run-or-raise.sh com.mitchellh.ghostty ghostty"
-local fileManager = scriptDir .. "run-or-raise.sh org.gnome.Nautilus nautilus"
-local browser = scriptDir .. "run-or-raise.sh vivaldi-stable xdg-open https://"
-local menu = "rofi -show drun -run-command 'uwsm-app -- {cmd}'"
 local clipDb = (os.getenv("XDG_RUNTIME_DIR") or "/run/user/1000") .. "/cliphist.db"
+
+local function run_or_raise(class, cmd)
+	return function()
+		for _, w in ipairs(hl.get_windows()) do
+			if w.class == class then
+				local escaped = class:gsub("([%.%+%-%*%?%[%]%^%$%(%)%%])", "\\%1")
+				hl.dispatch(hl.dsp.focus({ window = "class:^(" .. escaped .. ")$" }))
+				return
+			end
+		end
+		hl.exec_cmd("uwsm-app -- " .. cmd)
+	end
+end
 
 ---------------------
 ---- KEYBINDINGS ----
@@ -16,8 +24,8 @@ local clipDb = (os.getenv("XDG_RUNTIME_DIR") or "/run/user/1000") .. "/cliphist.
 local mainMod = "SUPER" -- Sets "Windows" key as main modifier
 
 -- Example binds, see https://wiki.hypr.land/Configuring/Basics/Binds/ for more
-hl.bind(mainMod .. " + Q", hl.dsp.exec_cmd(terminal))
-hl.bind(mainMod .. " + B", hl.dsp.exec_cmd(browser))
+hl.bind(mainMod .. " + Q", run_or_raise("com.mitchellh.ghostty", "ghostty"))
+hl.bind(mainMod .. " + B", run_or_raise("vivaldi-stable", "xdg-open https://"))
 hl.bind(mainMod .. " + W", hl.dsp.window.close())
 hl.bind(
 	mainMod .. " + BACKSPACE",
@@ -25,20 +33,19 @@ hl.bind(
 		"command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown -t 'Logging out...' || hyprctl dispatch 'hl.dsp.exit()'"
 	)
 )
-hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
+hl.bind(mainMod .. " + E", run_or_raise("org.gnome.Nautilus", "nautilus"))
 hl.bind(mainMod .. " + N", hl.dsp.window.float({ action = "toggle" }))
-hl.bind(mainMod .. " + SPACE", hl.dsp.exec_cmd(menu))
+hl.bind(mainMod .. " + SPACE", hl.dsp.exec_cmd("rofi -show drun -run-command 'uwsm-app -- {cmd}'"))
 hl.bind(
 	mainMod .. " + V",
 	hl.dsp.exec_cmd(
 		string.format(
-			[[sh -c 'cliphist -db-path "%s" list 2>/dev/null | rofi -dmenu -p "Clipboard" | cliphist -db-path "%s" decode | wl-copy']],
+			[[sh -c 'cliphist -db-path "%s" list 2>/dev/null | rofi -dmenu -i -p "Clipboard" | cliphist -db-path "%s" decode | wl-copy']],
 			clipDb,
 			clipDb
 		)
 	)
 )
-hl.bind(mainMod .. " + SHIFT + W", hl.dsp.exec_cmd(scriptDir .. "wallpaper-picker.sh"))
 hl.bind(mainMod .. " + SHIFT + J", hl.dsp.layout("togglesplit")) -- dwindle only
 
 -- Move focus with mainMod + arrow keys
@@ -108,7 +115,12 @@ hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"), { locked = true 
 hl.bind(mainMod .. " + ALT + H", hl.dsp.exec_cmd("hyprctl reload"))
 
 -- Display management
-hl.bind(mainMod .. " + P", hl.dsp.exec_cmd(scriptDir .. "toggle-display.sh"))
+hl.bind(
+	mainMod .. " + P",
+	hl.dsp.exec_cmd(
+		[=[sh -c 'choice=$(printf "Extend (Right)\nExtend (Left)\nMirror\nPrimary Only\nExternal Only\nDefault / Reset\n" | rofi -dmenu -i -p "Display"); [ -n "$choice" ] && hyprctl eval "require(\"hypr.monitors\").apply([[$choice]])"']=]
+	)
+)
 
 -- Screen locking and Bar toggles
 hl.bind(mainMod .. " + CTRL + L", hl.dsp.exec_cmd("uwsm-app -- hyprlock"))
@@ -123,12 +135,10 @@ hl.bind(mainMod .. " + G", hl.dsp.window.fullscreen({ mode = "fullscreen", actio
 hl.bind(mainMod .. " + SHIFT + P", hl.dsp.workspace.move({ monitor = "+1" }))
 
 -- Screenshots
-hl.bind(mainMod .. " + PRINT", hl.dsp.exec_cmd("hyprshot -m window"))
-hl.bind("PRINT", hl.dsp.exec_cmd("hyprshot -m output"))
-hl.bind("SHIFT + PRINT", hl.dsp.exec_cmd("hyprshot -m region"))
+hl.bind("PRINT", hl.dsp.exec_cmd("hyprscreenshot --notify"))
+hl.bind("SHIFT + PRINT", hl.dsp.exec_cmd("hyprscreenshot --all --notify"))
 
--- Window switcher (Rofi window switcher on Alt-Tab, cycle on Super-Tab)
-hl.bind("ALT + Tab", hl.dsp.exec_cmd("rofi -show window -show-icons"))
+-- Window cycle on Super-Tab
 hl.bind("SUPER + Tab", function()
 	hl.dispatch(hl.dsp.window.cycle_next())
 	hl.dispatch(hl.dsp.window.bring_to_top())

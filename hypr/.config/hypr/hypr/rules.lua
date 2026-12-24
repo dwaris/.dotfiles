@@ -36,13 +36,9 @@ hl.window_rule({
 
 -- Floating windows (tag matching)
 hl.window_rule({
-	name = "float-floating-window",
+	name = "floating-window",
 	match = { tag = "floating-window" },
 	float = true,
-})
-hl.window_rule({
-	name = "center-floating-window",
-	match = { tag = "floating-window" },
 	center = true,
 })
 

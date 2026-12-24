@@ -4,4 +4,7 @@ configuration {
     show-icons: true;
     combi-hide-mode-prefix: true;
     drun-display-format: "{name}";
+    hover-select: true;
+    me-select-entry: "";
+    me-accept-entry: "MousePrimary";
 }
