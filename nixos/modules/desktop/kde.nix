@@ -3,7 +3,7 @@
     ./default.nix
   ];
   environment.systemPackages = with pkgs; [
-    unrar
+    unar
 
     libva-utils
     kdePackages.filelight
