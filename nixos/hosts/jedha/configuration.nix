@@ -6,13 +6,10 @@
   username = "dwaris";
 in {
   imports = [
-    ../../modules/core
     ../../modules/users/dwaris.nix
     ../../modules/hardware/desktop.nix
     ../../modules/hardware/secure-boot.nix
-    ../../modules/hardware/zfs.nix
     ../../modules/hardware/zfs-home.nix
-    ../../modules/hardware/printing.nix
     ../../modules/hardware/vpn/tailscale.nix
     ../../modules/hardware/vpn/proton.nix
 
@@ -21,8 +18,6 @@ in {
 
     ../../modules/apps
     ../../modules/apps/steam.nix
-
-    ./hardware-configuration.nix
   ];
 
   networking.hostName = "jedha";

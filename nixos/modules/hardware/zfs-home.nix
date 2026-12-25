@@ -1,6 +1,10 @@
 {...}: let
   username = "dwaris";
 in {
+  imports = [
+    ./zfs.nix
+  ];
+
   fileSystems = {
     "/home/${username}/Documents" = {
       device = "zpool/shared/${username}/documents";

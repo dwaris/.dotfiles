@@ -34,7 +34,11 @@
           inherit inputs;
           lanzaboote = channel.lanzaboote;
         };
-        modules = [./hosts/${host}/configuration.nix];
+        modules = [
+          ./modules/core
+          ./hosts/${host}/configuration.nix
+          ./hosts/${host}/hardware-configuration.nix
+        ];
       };
   in {
     nixosConfigurations = {

@@ -3,6 +3,10 @@
   lib,
   ...
 }: {
+  imports = [
+    ../hardware/printing.nix
+  ];
+
   hardware.graphics.enable = true;
   hardware.bluetooth = {
     enable = lib.mkDefault true;

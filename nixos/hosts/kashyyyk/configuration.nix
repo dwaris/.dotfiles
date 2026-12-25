@@ -2,14 +2,10 @@
   username = "betty";
 in {
   imports = [
-    ../../modules/core
     ../../modules/hardware/laptop.nix
     ../../modules/hardware/intel.nix
     ../../modules/hardware/secure-boot.nix
-    ../../modules/hardware/printing.nix
     ../../modules/desktop/kde.nix
-
-    ./hardware-configuration.nix
   ];
 
   networking.hostName = "kashyyyk";

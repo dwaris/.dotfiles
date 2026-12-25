@@ -1,12 +1,9 @@
 {pkgs, ...}: {
   imports = [
-    ../../modules/core
     ../../modules/users/dwaris.nix
     ../../modules/hardware/laptop.nix
     ../../modules/hardware/secure-boot.nix
-    ../../modules/hardware/zfs.nix
     ../../modules/hardware/zfs-home.nix
-    ../../modules/hardware/printing.nix
     ../../modules/hardware/vpn/wireguard.nix
     ../../modules/hardware/vpn/tailscale.nix
     ../../modules/hardware/vpn/proton.nix
@@ -15,8 +12,6 @@
     ../../modules/desktop/oo7.nix
 
     ../../modules/apps
-
-    ./hardware-configuration.nix
   ];
 
   networking.hostName = "aldhani";
