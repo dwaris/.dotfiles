@@ -9,6 +9,7 @@
     ../../modules/hardware/printing.nix
     ../../modules/hardware/vpn/wireguard.nix
     ../../modules/hardware/vpn/tailscale.nix
+    ../../modules/hardware/vpn/proton.nix
 
     ../../modules/desktop/kde.nix
     ../../modules/desktop/oo7.nix

@@ -47,8 +47,6 @@
     libnotify
     playerctl
 
-    proton-vpn-cli
-
     rofi
 
     cliphist

@@ -14,8 +14,9 @@ in {
     ../../modules/hardware/zfs-home.nix
     ../../modules/hardware/printing.nix
     ../../modules/hardware/vpn/tailscale.nix
+    ../../modules/hardware/vpn/proton.nix
 
-    ../../modules/desktop/kde.nix
+    ../../modules/desktop/hyprland.nix
     ../../modules/desktop/oo7.nix
 
     ../../modules/apps
