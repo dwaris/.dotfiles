@@ -107,13 +107,8 @@ tooltip,
 }
 
 #battery.charging,
-#custom-vpn.connected,
 #power-profiles-daemon.power-saver {
   color: @green;
-}
-
-#custom-vpn.warning {
-  color: @text;
 }
 
 #custom-power,

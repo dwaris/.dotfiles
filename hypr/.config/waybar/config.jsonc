@@ -17,7 +17,6 @@
     "modules-right": [
         "tray",
         "network",
-        "custom/vpn",
         "bluetooth",
         "pulseaudio#sink",
         "pulseaudio#source",
@@ -138,15 +137,6 @@
         "interval": 10,
         "spacing": 1,
         "on-click": "uwsm-app -- ghostty -e nmtui"
-    },
-    "custom/vpn": {
-        "exec": "sh ~/.config/waybar/scripts/vpn_status.sh",
-        "return-type": "json",
-        "interval": 60,
-        "signal": 1,
-        "on-click": "sh ~/.config/waybar/scripts/vpn_toggle.sh",
-        "on-click-middle": "uwsm-app -- ghostty -e sh -lc 'protonvpn status; echo; echo Press Enter to close; read _'",
-        "on-click-right": "sh ~/.config/waybar/scripts/vpn_toggle.sh safe"
     },
     "bluetooth": {
         "format": "",
