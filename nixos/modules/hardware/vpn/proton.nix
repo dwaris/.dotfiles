@@ -1,5 +1,8 @@
 {pkgs, ...}: {
   environment.systemPackages = with pkgs; [
-    proton-vpn-cli
+    # Workaround for nixpkgs-unstable pythonMetadataCheckPhase mismatch (pname vs proton-vpn-gtk-app)
+    (proton-vpn.overrideAttrs {
+      dontCheckPythonMetadata = true;
+    })
   ];
 }
