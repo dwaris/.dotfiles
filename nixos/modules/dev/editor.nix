@@ -8,6 +8,7 @@
     tree-sitter
 
     lazygit
+    delta
     trash-cli
     sqlite
 
