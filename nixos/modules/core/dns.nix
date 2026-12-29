@@ -6,8 +6,10 @@
       LLMNR = "false";
       MulticastDNS = "false";
       FallbackDNS = [
-        "194.242.2.4#base.dns.mullvad.net"
-        "2a07:e340::4#base.dns.mullvad.net"
+        "176.9.93.198#dnsforge.de"
+        "176.9.1.117#dnsforge.de"
+        "2a01:4f8:151:34aa::198#dnsforge.de"
+        "2a01:4f8:141:316d::117#dnsforge.de"
       ];
     };
   };
