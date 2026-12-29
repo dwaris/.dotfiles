@@ -55,6 +55,7 @@
     "metrics": false
   },
   "git": {
+    "date_format": "locale",
     "inline_blame": {
       "enabled": true
     }
