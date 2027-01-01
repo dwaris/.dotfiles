@@ -33,7 +33,7 @@ return {
             },
             explorer = { enabled = false },
             gitbrowse = { enabled = true },
-            image = { enabled = true },
+            image = { enabled = false },
             indent = { enabled = true },
             lazygit = { enabled = true },
             notifier = { enabled = true },

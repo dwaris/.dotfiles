@@ -30,3 +30,10 @@ vim.api.nvim_create_autocmd({ 'BufWinEnter', 'WinEnter', 'FileType' }, {
         vim.wo.winbar = show and '%=%f %m ' or ''
     end,
 })
+
+vim.api.nvim_create_autocmd('TextYankPost', {
+    group = augroup 'highlight-yank',
+    callback = function()
+        vim.hl.on_yank()
+    end,
+})

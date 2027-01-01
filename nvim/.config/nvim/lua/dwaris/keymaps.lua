@@ -1,6 +1,28 @@
 vim.g.mapleader = ' '
 
 vim.keymap.set('n', '<Esc>', '<cmd>nohlsearch<CR>')
+vim.keymap.set(
+    't',
+    '<Esc><Esc>',
+    '<C-\\><C-n>',
+    { desc = 'Exit terminal mode' }
+)
+
+-- Centered jumps
+vim.keymap.set('n', '<C-d>', '<C-d>zz')
+vim.keymap.set('n', '<C-u>', '<C-u>zz')
+vim.keymap.set('n', 'n', 'nzzzv')
+vim.keymap.set('n', 'N', 'Nzzzv')
+
+-- Visual move lines & paste without yanking
+vim.keymap.set('x', 'J', ":m '>+1<CR>gv=gv", { desc = 'Move selection down' })
+vim.keymap.set('x', 'K', ":m '<-2<CR>gv=gv", { desc = 'Move selection up' })
+vim.keymap.set(
+    'x',
+    '<leader>p',
+    '"_dP',
+    { desc = 'Paste without overwriting yank' }
+)
 
 -- Window navigation
 vim.keymap.set('n', '<leader>wh', '<C-w>h', { desc = '[W]indow [H] left' })

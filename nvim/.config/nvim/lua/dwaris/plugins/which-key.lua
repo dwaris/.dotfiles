@@ -13,6 +13,7 @@ return {
             { '<leader>d', group = '[D]ebug' },
             { '<leader>y', group = '[Y]ank for Agent', mode = { 'n', 'x' } },
             { 'gr', group = '[L]SP Actions' },
+            { 'gs', group = '[S]urround', mode = { 'n', 'x' } },
         },
     },
 }

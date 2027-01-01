@@ -184,9 +184,6 @@ return {
         'saghen/blink.cmp',
         event = 'VimEnter',
         version = '1.*',
-        dependencies = {
-            'rafamadriz/friendly-snippets',
-        },
         opts = {
             keymap = {
                 preset = 'default',
@@ -204,7 +201,6 @@ return {
                     'lazydev',
                     'lsp',
                     'path',
-                    'snippets',
                     'buffer',
                 },
                 providers = {
