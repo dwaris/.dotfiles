@@ -23,7 +23,6 @@
 
   boot.extraModprobeConfig = ''
     options zfs zfs_arc_max=8589934592
-    options psmouse synaptics_intertouch=1
   '';
 
   environment.systemPackages = with pkgs; [
